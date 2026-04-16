@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Cyber Summit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <span class="tag">SEGURANÇA &amp; AUDITORIA</span>
+
+    <h1>Global Cyber Summit</h1>
+    <p class="subtitle">Proteção contra Inscrições Fraudulentas</p>
+
+    <div class="card">
+      <h2>Contexto do Desafio (Estória)</h2>
+      <p><strong>"Como engenheiro de segurança do SOC do Global Cyber Summit..."</strong></p>
+
+      <p>
+        Nosso monitoramento detectou um ataque massivo de registros botnets tentando se apropriar
+        das vagas limitadas do evento, esgotando recursos e impedindo a presença de profissionais reais.
+      </p>
+
+      <p>
+        A missão é varrer inscrições pendentes, identificar e-mails suspeitos, cancelar inscrições
+        fraudulentas, reduzir o trust score do usuário e registrar o motivo na tabela de auditoria.
+      </p>
+    </div>
+
+    <div class="rules">
+      <h2>Regras de Negócio</h2>
+      <ul>
+        <li>Varrer todas as inscrições com status <strong>PENDING</strong>.</li>
+        <li>Identificar e-mails de domínios temporários (<strong>fake.com</strong>, <strong>temp-mail</strong>) ou malformados.</li>
+        <li>Reduzir o <strong>TRUST_SCORE</strong> do usuário em <strong>15 pontos</strong> por fraude.</li>
+        <li>Registrar o motivo do cancelamento na tabela <strong>LOG_AUDITORIA</strong>.</li>
+      </ul>
+    </div>
+
+    <form method="POST" class="form-box">
+      <label for="evento_id">ID DO EVENTO ALVO</label>
+      <input type="number" id="evento_id" name="evento_id" placeholder="Digite o ID do evento" required>
+      <button type="submit">INICIAR VARREDURA ANTI-BOT</button>
+    </form>
+
+    {% if mensagem %}
+      <div class="mensagem {{ tipo }}">
+        {{ mensagem }}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
